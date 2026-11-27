@@ -429,19 +429,26 @@
       }
     }
 
-    async function iniciar() {
-      const { data: { session } } = await db.auth.getSession();
-      actualizarEstadoAuthUI(session);
+        let canalesActivos = false;
 
-      db.auth.onAuthStateChange((_event, sessionActual) => {
-        actualizarEstadoAuthUI(sessionActual);
-        cargarDatosIniciales();
-      });
+    function limpiarDatosPrivados() {
+      elTemp.textContent = '-- °C';
+      elHum.textContent = '-- %';
+      elUltimaHora.textContent = 'Inicia sesión para visualizar lecturas en vivo.';
+      grafica.data.labels = [];
+      grafica.data.datasets[0].data = [];
+      grafica.data.datasets[1].data = [];
+      grafica.update();
+      actualizarBotonBomba(false);
+    }
 
-      await cargarDatosIniciales();
+    function suscribirCanalesRealtime() {
+      if (canalesActivos) return;
+      canalesActivos = true;
 
       db.channel('sensores-vivo')
         .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'lecturas_sensores' }, payload => {
+          if (!sesionActiva) return;
           actualizarTarjetas(payload.new);
           agregarPuntoGrafica(payload.new);
         })
@@ -456,10 +463,33 @@
           'postgres_changes',
           { event: 'UPDATE', schema: 'public', table: 'estado_actuadores', filter: `dispositivo_id=eq.${DISPOSITIVO_ID}` },
           payload => {
+            if (!sesionActiva) return;
             actualizarBotonBomba(payload.new.bomba_agua);
           }
         )
         .subscribe();
+    }
+
+    async function iniciar() {
+      const { data: { session } } = await db.auth.getSession();
+      actualizarEstadoAuthUI(session);
+
+      if (session) {
+        await cargarDatosIniciales();
+        suscribirCanalesRealtime();
+      } else {
+        limpiarDatosPrivados();
+      }
+
+      db.auth.onAuthStateChange(async (_event, sessionActual) => {
+        actualizarEstadoAuthUI(sessionActual);
+        if (sessionActual) {
+          await cargarDatosIniciales();
+          suscribirCanalesRealtime();
+        } else {
+          limpiarDatosPrivados();
+        }
+      });
     }
 
     btnBomba.addEventListener('click', alternarBomba);
@@ -481,10 +511,12 @@
 
     btnLogout.addEventListener('click', async () => {
       await db.auth.signOut();
+      limpiarDatosPrivados();
       mostrarMensajeControl('Sesión cerrada.');
     });
 
     iniciar();
+
   </script>
 </body>
 </html>

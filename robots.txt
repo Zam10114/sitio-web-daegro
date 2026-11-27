@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /legal/
 Disallow: /dashboard.html
 
-Sitemap: https://www.daegro.com/sitemap.xml
+Sitemap: https://daegro.com
