@@ -188,7 +188,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const numeroTelefonoNegocio = '528713990921';
             const url = `https://wa.me/${numeroTelefonoNegocio}?text=${encodeURIComponent(texto)}`;
 
-            const ventana = window.open(url, '_blank', 'noopener,noreferrer');
+            const ventana = window.open(url, '_blank');
+            if (ventana) ventana.opener = null;
 
             if (ventana) {
                 if (estadoFormulario) {
