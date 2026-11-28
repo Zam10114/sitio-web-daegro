@@ -172,6 +172,19 @@
       font-size: 0.88rem;
       color: #1B4332;
     }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
   </style>
 </head>
 <body>
@@ -219,7 +232,9 @@
       <form id="formAuth" class="auth-box" hidden>
         <p class="estado-msg">Inicia sesión con una cuenta autorizada para operar la bomba.</p>
         <div class="auth-row">
+          <label for="authEmail" class="sr-only">Correo electrónico del operador</label>
           <input type="email" id="authEmail" autocomplete="email" required placeholder="Correo de operador">
+          <label for="authPassword" class="sr-only">Contraseña</label>
           <input type="password" id="authPassword" autocomplete="current-password" required placeholder="Contraseña">
           <button type="submit" class="btn-auth">Desbloquear control</button>
         </div>
