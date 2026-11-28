@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /dashboard.html
 
-Sitemap: https://www.daegro.com
+Sitemap: https://www.daegro.com/sitemap.xml
