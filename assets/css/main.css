@@ -2188,3 +2188,8 @@ footer .logo-sitio {
         text-align: center;
     }
 }
+
+/* El atributo hidden siempre debe ocultar, aunque una clase defina display */
+[hidden] {
+    display: none !important;
+}
