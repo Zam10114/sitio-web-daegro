@@ -1015,7 +1015,7 @@ nav ul li a:hover {
     margin-bottom: 0.5rem;
 }
 
-.tarjeta-marca h4 {
+.tarjeta-marca h3 {
     color: var(--verde-bosque);
     font-size: 1rem;
     font-weight: 700;
@@ -1904,7 +1904,7 @@ footer {
     font-weight: 600;
 }
 
-.columna-footer h4 {
+.columna-footer h3 {
     color: var(--verde-suave);
     font-size: 1rem;
     font-weight: 700;
