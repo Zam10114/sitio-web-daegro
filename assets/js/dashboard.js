@@ -155,8 +155,9 @@ async function alternarBomba() {
 
     if (error || !data) {
     actualizarBotonBomba(estadoAnterior);
+    console.error('Error al cambiar bomba:', error ? error.message : 'sin filas afectadas (permisos o registro inexistente)');
     mostrarMensajeControl(
-        `No se pudo cambiar el estado de la bomba: ${error ? error.message : 'sin permisos o registro no encontrado.'}`,
+        'No se pudo cambiar el estado de la bomba. Verifica tu sesión e inténtalo de nuevo.',
         true
     );
     return;
@@ -200,7 +201,8 @@ async function cargarDatosIniciales() {
     .maybeSingle();
 
     if (errBomba) {
-    mostrarMensajeControl(`Error al consultar actuador: ${errBomba.message}`, true);
+    console.error('Error al consultar actuador:', errBomba.message);
+    mostrarMensajeControl('No se pudo consultar el estado de la bomba.', true);
     actualizarBotonBomba(false);
     } else if (actuador) {
     actualizarBotonBomba(actuador.bomba_agua);
@@ -283,7 +285,8 @@ formAuth.addEventListener('submit', async (e) => {
 
     const { error } = await db.auth.signInWithPassword({ email, password });
     if (error) {
-    mostrarMensajeControl(`Error de autenticación: ${error.message}`, true);
+    console.error('Error de autenticación:', error.message);
+    mostrarMensajeControl('No se pudo iniciar sesión. Revisa tu correo y contraseña.', true);
     } else {
     formAuth.reset();
     mostrarMensajeControl('Sesión iniciada. Control desbloqueado.');
