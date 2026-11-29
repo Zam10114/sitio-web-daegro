@@ -306,7 +306,7 @@
         responsive: true,
         maintainAspectRatio: false,
         scales: { y: { beginAtZero: false } },
-        animation: { duration: 400 }
+        animation: { duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400 }
       }
     });
 

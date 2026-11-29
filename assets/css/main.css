@@ -1386,9 +1386,9 @@ nav ul li a:hover {
 }
 
 .nota-legal-simulador {
-    font-size: 0.8rem;
-    color: #596168;
-    line-height: 1.4;
+    font-size: 0.9rem;
+    color: #4a5258;
+    line-height: 1.5;
     margin-bottom: 2rem;
     text-align: center;
 }
@@ -2195,4 +2195,14 @@ footer .logo-sitio {
 /* El atributo hidden siempre debe ocultar, aunque una clase defina display */
 [hidden] {
     display: none !important;
+}
+
+/* Respeta la preferencia del sistema de reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
 }
