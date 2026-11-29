@@ -1219,7 +1219,7 @@ nav ul li a:hover {
 
 .columna-tarjetas-beneficios, .columna-simulador-calculadora {
     flex: 1;
-    min-width: 300px;
+    min-width: min(300px, 100%);
 }
 
 .tarjeta-beneficio-credito {
@@ -1457,7 +1457,7 @@ nav ul li a:hover {
     font-size: 2.2rem;
     font-weight: 700;
     flex: 1;
-    min-width: 280px;
+    min-width: min(280px, 100%);
 }
 
 .descripcion-recursos {
@@ -1466,7 +1466,7 @@ nav ul li a:hover {
     max-width: 500px;
     line-height: 1.5;
     flex: 1;
-    min-width: 280px;
+    min-width: min(280px, 100%);
 }
 
 .contenedor-busqueda-recursos {
@@ -1606,7 +1606,7 @@ nav ul li a:hover {
 
 .columna-datos-contacto, .columna-formulario-contacto {
     flex: 1;
-    min-width: 300px;
+    min-width: min(300px, 100%);
 }
 
 .subtitulo-comunicacion {
@@ -1737,7 +1737,7 @@ nav ul li a:hover {
 
 .fila-inputs-dobles .control-input {
     flex: 1;
-    min-width: 180px;
+    min-width: min(180px, 100%);
 }
 
 .control-input {
@@ -1884,7 +1884,7 @@ footer {
 
 .columna-footer {
     flex: 1;
-    min-width: 220px;
+    min-width: min(220px, 100%);
 }
 
 .info-empresa-f .logo-footer-f {
