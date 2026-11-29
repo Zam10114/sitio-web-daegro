@@ -3,15 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
     <title>Página no encontrada (404) | DAEGRO</title>
     <meta name="robots" content="noindex, nofollow">
-    <script>
-        if (window.location.protocol !== 'file:') {
-            const base = document.createElement('base');
-            base.href = '/';
-            document.head.appendChild(base);
-        }
-    </script>
+
+    <script src="/assets/js/404-base.js"></script>
+
     <link rel="stylesheet" href="assets/css/main.css">
     <link rel="icon" href="assets/img/favicon/favicon.ico" sizes="32x32">
     <link rel="icon" href="assets/img/favicon/favicon.svg" type="image/svg+xml">
