@@ -220,7 +220,10 @@
     <section class="card" aria-label="Historial de sensores">
       <h2><span aria-hidden="true">📊</span> Historial Reciente (Últimas 15 lecturas)</h2>
       <div class="chart-container">
-        <canvas id="graficaSensores"></canvas>
+        <canvas id="graficaSensores" role="img"
+          aria-label="Gráfica de temperatura y humedad de las últimas lecturas"
+          aria-describedby="resumenGrafica"></canvas>
+        <p id="resumenGrafica" class="sr-only">Cargando datos de la gráfica...</p>
       </div>
     </section>
 
@@ -335,6 +338,23 @@
       actualizarBotonBomba(estadoBomba);
     }
 
+    function actualizarResumenGrafica() {
+      const resumen = document.getElementById('resumenGrafica');
+      if (!resumen) return;
+      const n = grafica.data.labels.length;
+      if (n === 0) {
+        resumen.textContent = 'Sin lecturas para mostrar en la gráfica.';
+        return;
+      }
+      const t = grafica.data.datasets[0].data;
+      const h = grafica.data.datasets[1].data;
+      resumen.textContent =
+        `Gráfica de las últimas ${n} lecturas, de ${grafica.data.labels[0]} a ${grafica.data.labels[n - 1]}. ` +
+        `Última lectura: temperatura ${t[n - 1]} grados Celsius, humedad ${h[n - 1]} por ciento. ` +
+        `La temperatura estuvo entre ${Math.min(...t)} y ${Math.max(...t)} grados, ` +
+        `y la humedad entre ${Math.min(...h)} y ${Math.max(...h)} por ciento.`;
+    }
+
     function actualizarTarjetas(dato) {
       elTemp.textContent = `${dato.temperatura} °C`;
       elHum.textContent = `${dato.humedad} %`;
@@ -351,6 +371,7 @@
       grafica.data.datasets[0].data.push(dato.temperatura);
       grafica.data.datasets[1].data.push(dato.humedad);
       grafica.update();
+      actualizarResumenGrafica();
     }
 
     function actualizarBotonBomba(encendida) {
@@ -424,6 +445,7 @@
           grafica.data.datasets[1].data.push(dato.humedad);
         });
         grafica.update();
+        actualizarResumenGrafica();
       } else {
         elUltimaHora.textContent = 'Sin lecturas registradas aún.';
       }
@@ -454,6 +476,7 @@
       grafica.data.datasets[0].data = [];
       grafica.data.datasets[1].data = [];
       grafica.update();
+      actualizarResumenGrafica();
       actualizarBotonBomba(false);
     }
 
