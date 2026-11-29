@@ -311,7 +311,7 @@ nav ul li a:hover {
 
 .cuadricula-servicios {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
     gap: 25px;
     max-width: 1200px;
     margin: 0 auto;
@@ -369,7 +369,7 @@ nav ul li a:hover {
     margin-top: 4rem;
     border-radius: 16px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 30px;
     max-width: 1200px;
     margin-left: auto;
@@ -514,7 +514,7 @@ nav ul li a:hover {
 
 .cuadricula-riego {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 30px;
     max-width: 1200px;
     margin: 0 auto;
@@ -643,7 +643,7 @@ nav ul li a:hover {
 
 .cuadricula-bombeo {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 30px;
     max-width: 1200px;
     margin: 0 auto;
@@ -728,7 +728,7 @@ nav ul li a:hover {
 
 .columna-info-automatizacion, .columna-panel-simulador {
     flex: 1;
-    min-width: 300px;
+    min-width: min(300px, 100%);
 }
 
 .subtitulo-digital {
@@ -994,7 +994,7 @@ nav ul li a:hover {
 
 .cuadricula-marcas {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
     gap: 20px;
 }
 
@@ -1032,7 +1032,7 @@ nav ul li a:hover {
 
 .cuadricula-insumos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 25px;
     max-width: 1200px;
     margin: 0 auto;
@@ -1122,7 +1122,7 @@ nav ul li a:hover {
 
 .cuadricula-checks-asesoria {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 15px 30px;
     max-width: 800px;
     margin-bottom: 3rem;
@@ -1500,7 +1500,7 @@ nav ul li a:hover {
 
 .cuadricula-recursos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 30px;
     max-width: 1200px;
     margin: 0 auto;
