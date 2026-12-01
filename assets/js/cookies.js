@@ -1,25 +1,26 @@
 document.addEventListener('DOMContentLoaded', () => {
     const banner = document.getElementById('bannerCookies');
-    const btnAceptar = document.getElementById('btnAceptarCookies');
-    const btnRechazar = document.getElementById('btnRechazarCookies');
+    const btnEntendido = document.getElementById('btnEntendidoCookies');
+    if (!banner || !btnEntendido) return;
 
-    // Revisar si el usuario ya tomó una decisión anteriormente
-    const preferenciaCookies = localStorage.getItem('daegro_cookies_consent');
+    const CLAVE = 'daegro_aviso_cookies_visto';
 
-    if (!preferenciaCookies && banner) {
-        banner.hidden = false;
+    // El acceso al almacenamiento local puede fallar (por ejemplo, con cookies bloqueadas)
+    let visto = false;
+    try {
+        visto = localStorage.getItem(CLAVE) === 'si';
+    } catch (e) {
+        // Sin almacenamiento disponible: se mostrará el aviso en cada visita
     }
 
-    function guardarPreferencia(estado) {
-        localStorage.setItem('daegro_cookies_consent', estado);
-        banner.hidden = true;
-        
-        if (estado === 'aceptadas') {
-            // Aquí activarías scripts de terceros (ej. Google Analytics) en el futuro
-            console.log('Cookies analíticas activadas.');
+    if (!visto) banner.hidden = false;
+
+    btnEntendido.addEventListener('click', () => {
+        try {
+            localStorage.setItem(CLAVE, 'si');
+        } catch (e) {
+            // Sin almacenamiento disponible: se cierra el aviso solo en esta visita
         }
-    }
-
-    if (btnAceptar) btnAceptar.addEventListener('click', () => guardarPreferencia('aceptadas'));
-    if (btnRechazar) btnRechazar.addEventListener('click', () => guardarPreferencia('necesarias'));
+        banner.hidden = true;
+    });
 });

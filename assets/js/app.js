@@ -1,3 +1,6 @@
+// Actualizar este valor cada vez que cambie el Aviso de Privacidad (debe coincidir con la versión que muestra el aviso)
+const VERSION_AVISO_PRIVACIDAD = '01-dic-2026';
+
 document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     // --- LÓGICA DEL MENÚ DE HAMBURGUESA ---
@@ -143,11 +146,27 @@ document.addEventListener('DOMContentLoaded', () => {
         if (cMensaje && mensaje) {
             cMensaje.value = mensaje;
         }
+        actualizarConsentimientoFinanciero();
     }
+
+    const INTERES_CREDITO = 'Financiamiento Agrícola';
+    const bloqueFinanciero = document.getElementById('bloqueConsentimientoFinanciero');
+    const chkFinanciero = document.getElementById('aceptoDatosFinancieros');
+
+    function actualizarConsentimientoFinanciero() {
+        if (!bloqueFinanciero || !chkFinanciero || !cInteres) return;
+        const esCredito = cInteres.value === INTERES_CREDITO;
+        bloqueFinanciero.hidden = !esCredito;
+        chkFinanciero.required = esCredito;
+        if (!esCredito) chkFinanciero.checked = false;
+    }
+
+    if (cInteres) cInteres.addEventListener('change', actualizarConsentimientoFinanciero);
+    actualizarConsentimientoFinanciero();
 
     if (btnTramitarCredito) {
         btnTramitarCredito.addEventListener('click', () => {
-            prellenarContacto('Financiamiento Agrícola (Caja Solidaria)', ultimoResumenSimulado);
+            prellenarContacto(INTERES_CREDITO, ultimoResumenSimulado);
         });
     }
 
@@ -174,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const interes = document.getElementById('cInteres').value;
             const mensaje = document.getElementById('cMensaje').value || 'Sin detalles adicionales';
 
-            const texto = [
+            const lineas = [
                 'Hola DAEGRO, solicito información.',
                 '',
                 `• *Nombre:* ${nombre.trim().slice(0, 100)}`,
@@ -182,8 +201,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 `• *Ubicación:* ${ubicacion.trim().slice(0, 100)}`,
                 `• *Cultivo/Proyecto:* ${cultivo.trim().slice(0, 100)}`,
                 `• *Interés:* ${interes}`,
-                `• *Mensaje:* ${mensaje.trim().slice(0, 500)}`
-            ].join('\n');
+                `• *Mensaje:* ${mensaje.trim().slice(0, 500)}`,
+                '',
+                `• *Aviso de Privacidad:* aceptado (versión ${VERSION_AVISO_PRIVACIDAD})`
+            ];
+            if (interes === INTERES_CREDITO) {
+                lineas.push('• *Autorizo el tratamiento de mis datos financieros (monto y plazo) para recibir información de financiamiento:* SÍ');
+            }
+            const texto = lineas.join('\n');
 
             const numeroTelefonoNegocio = '528713990921';
             const url = `https://wa.me/${numeroTelefonoNegocio}?text=${encodeURIComponent(texto)}`;
@@ -197,6 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     estadoFormulario.textContent = '';
                 }
                 formWhatsApp.reset();
+                actualizarConsentimientoFinanciero();
             } else if (estadoFormulario) {
                 estadoFormulario.textContent = 'Tu navegador bloqueó la ventana emergente. ';
                 const enlaceDirecto = document.createElement('a');
